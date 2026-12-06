@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MathQuest | Praxis Mathematics Practice</title>
+<style>
+:root{--navy:#101c35;--navy2:#192b4d;--gold:#f4c45e;--ink:#18243a;--muted:#66738a;--teal:#2d8f89;--line:#dce2eb}
+*{box-sizing:border-box}body{margin:0;background:#eef1f6;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;padding:18px max(20px,calc((100% - 1000px)/2));display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-size:1.25rem;font-weight:800}.brand span{color:var(--gold)}main{max-width:1000px;margin:28px auto;padding:0 18px 48px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,38px);box-shadow:0 8px 28px #13223a12}
+.hero{background:linear-gradient(135deg,#172b4c,#28466e);color:white}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:700;color:var(--teal)}.hero .eyebrow{color:var(--gold)}
+h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;margin:.3em 0}h2{margin-top:0;color:var(--navy)}p{max-width:75ch}.muted{color:var(--muted)}
+.btn{border:0;border-radius:10px;padding:12px 18px;font-size:1rem;font-weight:700;cursor:pointer;background:var(--gold);color:#17233a}.btn:disabled{opacity:.55;cursor:not-allowed}.btn.secondary{background:#e8edf5;color:var(--navy)}.btn.outline{background:transparent;color:inherit;border:1px solid currentColor}.btn:focus,.choice:focus,input:focus,textarea:focus{outline:3px solid #70b9d4;outline-offset:2px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0}
+.tile{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}.tile h3{color:var(--navy);margin-top:0}.symbol{font-size:1.8rem}
+.progress-wrap{height:9px;background:#dfe5ed;border-radius:99px;overflow:hidden;margin:14px 0 6px}.progress{height:100%;background:var(--teal);width:0%;transition:width .25s}
+.tag{display:inline-block;background:#edf5f4;color:#236c68;border-radius:99px;padding:4px 10px;font-size:.8rem;font-weight:700;margin:2px}
+.callout{border-left:4px solid var(--gold);background:#fff8e8;padding:14px 16px;border-radius:8px;margin:18px 0}
+.steps{display:grid;gap:12px}.step{display:flex;gap:12px;align-items:flex-start}.num{background:var(--navy);color:white;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;flex:0 0 30px;font-weight:bold}
+.choice{display:block;width:100%;text-align:left;padding:13px 15px;margin:9px 0;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:1rem;color:var(--ink)}.choice:hover,.choice.selected{border:2px solid var(--teal);background:#eef8f6}
+.feedback{border-radius:12px;padding:16px;margin-top:16px;background:#edf5f4;border:1px solid #c9e1dc}.feedback.incorrect{background:#fff2ef;border-color:#efcbc4}
+input[type=text],textarea{width:100%;padding:12px;border:1px solid #bfc9d7;border-radius:9px;font:inherit}.footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:22px}.hidden{display:none!important}
+@media(max-width:600px){header{padding:15px 18px}main{margin:16px auto}.panel{border-radius:13px}}
+/* Explicit screen-state rule: inactive MathQuest panels must not display. */
+.hidden{display:none !important;visibility:hidden !important}
+</style></head><body>
+<header><div class="brand">✦ MATH<span>QUEST</span></div><div>Praxis Mathematics 5165 • Learning prototype</div></header><main>
+<section id="screen-home" class="panel hero"><div class="eyebrow">A game-based learning experience</div><h1>Build your skills.<br>Conquer the challenge.</h1>
+<p>Practice mathematical reasoning through short challenges in Number &amp; Quantity and Algebra. Learn from worked examples, use hints when needed, and revise your thinking after feedback.</p>
+<div class="grid"><div class="tile"><div class="symbol">🔢</div><h3>Number &amp; Quantity</h3><p>Reason with numbers, expressions, and equivalent forms.</p></div><div class="tile"><div class="symbol">🧩</div><h3>Algebra</h3><p>Use equations and operations to solve for unknown values.</p></div></div>
+<div class="callout" style="color:#24334c"><strong>Learning target</strong><br>By the end of this sample activity, you will solve original Number &amp; Quantity and Algebra problems using appropriate mathematical reasoning and explain at least one strategy.</div>
+<div class="actions"><button class="btn" onclick="begin()">Start Quest →</button><button class="btn outline" onclick="go('instructions')">How to Play</button></div></section>
+<section id="screen-instructions" class="panel hidden"><div class="eyebrow">Before you begin</div><h2>How to Play MathQuest</h2><div class="steps">
+<div class="step"><span class="num">1</span><div><strong>Activate prior knowledge.</strong><br>Try the warm-up before reviewing the example.</div></div>
+<div class="step"><span class="num">2</span><div><strong>Study the demonstration.</strong><br>Follow the steps and notice why each operation is appropriate.</div></div>
+<div class="step"><span class="num">3</span><div><strong>Apply your learning.</strong><br>Choose an answer, read the feedback, and use a hint if needed.</div></div>
+<div class="step"><span class="num">4</span><div><strong>Revise and integrate.</strong><br>Retry when needed and reflect on a strategy you can transfer.</div></div></div>
+<div class="callout">Your points show activity progress only. They are not a prediction of Praxis test performance.</div><div class="actions"><button class="btn" onclick="begin()">Begin</button><button class="btn secondary" onclick="go('home')">Back</button></div></section>
+<section id="screen-map" class="panel hidden"><div class="eyebrow">Quest map • Merrill: task-centered problem</div><h2>Choose your learning path</h2><p>Complete both topic areas, then finish the exit check. Each activity includes a demonstration, guided application, and feedback.</p>
+<div class="grid"><div class="tile"><span class="tag">Area 1</span><h3>🔢 Number &amp; Quantity</h3><p>Scientific notation and equivalent radical forms.</p><button class="btn" onclick="startUnit('number')">Enter Area</button></div>
+<div class="tile"><span class="tag">Area 2</span><h3>🧩 Algebra</h3><p>Linear equations and order of operations.</p><button class="btn" onclick="startUnit('algebra')">Enter Area</button></div></div>
+<div class="tile"><h3>Quest progress</h3><div class="progress-wrap"><div class="progress" id="mapProgress"></div></div><small id="mapCount">0 of 5 challenges completed</small></div><div class="actions"><button class="btn" id="reflectionBtn" onclick="go('reflection')" disabled>Continue to Reflection →</button><button class="btn secondary" onclick="go('home')">Main Menu</button></div><p class="muted" id="reflectionNote">Complete all four practice challenges correctly to unlock the reflection activity.</p></section>
+<section id="screen-lesson" class="panel hidden"><div class="eyebrow" id="lessonEyebrow">Demonstration • Merrill</div><h2 id="lessonTitle">Worked Example</h2><div id="lessonBody"></div><div class="actions"><button class="btn" onclick="startQuestion()">Try a Challenge →</button><button class="btn secondary" onclick="go('map')">Quest Map</button></div></section>
+<section id="screen-question" class="panel hidden"><div class="eyebrow" id="qArea">Guided application • Merrill</div><div class="progress-wrap"><div class="progress" id="qProgress"></div></div><small id="qCount"></small><h2 id="qTitle"></h2><p id="qPrompt"></p><div id="choices"></div>
+<div class="actions"><button class="btn" id="checkBtn" onclick="checkAnswer()">Check Answer</button><button class="btn secondary" onclick="showHint()">Show Hint</button></div><div id="hintBox" class="callout hidden"></div><div id="feedback" class="feedback hidden" aria-live="polite"></div><div class="actions hidden" id="afterActions"><button class="btn" onclick="nextQuestion()">Continue →</button><button class="btn secondary" onclick="retryQuestion()">Try Again</button></div></section>
+<section id="screen-reflection" class="panel hidden"><div class="eyebrow">Integration • Merrill</div><h2>Connect the strategy</h2><p>You have completed the Number &amp; Quantity and Algebra practice challenges. Think about the process you used, not only the answers.</p><label for="reflection"><strong>Which strategy helped you most, and where else could you use it?</strong></label><textarea id="reflection" rows="4" placeholder="I found that... I could use this strategy when..."></textarea><div class="actions"><button class="btn" onclick="goExit()">Continue to Exit Check →</button><button class="btn secondary" onclick="go('map')">Review Areas</button></div></section>
+<section id="screen-exit" class="panel hidden"><div class="eyebrow">Exit check • Transfer</div><h2>Final Challenge</h2><p>If <strong>f(x) = 2x² − 3</strong>, what is <strong>f(−2)</strong>?</p><div id="exitChoices"></div><div class="actions"><button class="btn" onclick="checkExit()">Submit Exit Check</button></div><div id="exitFeedback" class="feedback hidden" aria-live="polite"></div><div class="actions hidden" id="finishActions"><button class="btn" onclick="finish()">View Results →</button></div></section>
+<section id="screen-results" class="panel hidden"><div class="eyebrow">Quest complete</div><h2>Well played!</h2><p id="resultText"></p><div class="grid"><div class="tile"><h3 id="scoreValue">0</h3><small>Points earned</small></div><div class="tile"><h3 id="completeValue">0/5</h3><small>Practice challenges completed</small></div></div><div class="callout"><strong>Next step</strong><br>Review any missed concepts, explain your reasoning aloud, and try a new problem that uses the same strategy. This prototype is a practice activity, not a Praxis readiness assessment.</div><div class="actions"><button class="btn" onclick="restart()">Play Again</button><button class="btn secondary" onclick="go('home')">Main Menu</button></div></section>
+<div class="footer">MathQuest • Original practice items for instructional demonstration • Not an official ETS product</div></main>
+<script>
+const units={
+number:{title:"Number & Quantity",eyebrow:"Demonstration • Activation",body:`<div class="callout"><strong>Warm-up:</strong> What does the exponent tell you in scientific notation? It tells you how many places the decimal moves and in which direction.</div><h3>Worked example: Convert 4.2 × 10<sup>−3</sup> to decimal form.</h3><ol><li>The exponent is −3, so move the decimal point three places to the left.</li><li>Start with 4.2 and move left: 0.0042.</li><li>Check: a negative exponent represents a number smaller than 1.</li></ol><p><strong>Key idea:</strong> Use the exponent to determine the direction and number of decimal-place shifts.</p>`,questions:[
+{title:"Challenge 1 • Scientific notation",prompt:"Which decimal is equivalent to 3.6 × 10⁻⁴?",choices:["0.0036","0.00036","36,000","0.036"],correct:1,hint:"A negative exponent means move the decimal point to the left four places.",why:"3.6 × 10⁻⁴ = 0.00036. Moving the decimal four places left gives 0.00036."},
+{title:"Challenge 2 • Equivalent radical form",prompt:"Which expression is equivalent to √72 in simplest radical form?",choices:["6√2","8√2","3√8","12√2"],correct:0,hint:"Factor 72 into a perfect square times another factor: 72 = 36 × 2.",why:"√72 = √(36 × 2) = √36 × √2 = 6√2."}]},
+algebra:{title:"Algebra",eyebrow:"Demonstration • Activation",body:`<div class="callout"><strong>Warm-up:</strong> What is the goal when solving a linear equation? Isolate the variable while maintaining equality by performing the same operation on both sides.</div><h3>Worked example: Solve 2x + 5 = 17.</h3><ol><li>Subtract 5 from both sides: 2x = 12.</li><li>Divide both sides by 2: x = 6.</li><li>Check: 2(6) + 5 = 17, so the solution is correct.</li></ol><p><strong>Key idea:</strong> Use inverse operations in a sequence that keeps the equation balanced.</p>`,questions:[
+{title:"Challenge 3 • Solve a linear equation",prompt:"Solve 3(2x − 1) = 15.",choices:["x = 2","x = 3","x = 4","x = 8"],correct:1,hint:"First divide both sides by 3. Then add 1 and divide by 2.",why:"3(2x − 1) = 15. Divide by 3: 2x − 1 = 5. Add 1: 2x = 6. Divide by 2: x = 3."},
+{title:"Challenge 4 • Multi-step equation",prompt:"Solve 2(x − 4) + 3 = 11.",choices:["x = 4","x = 6","x = 8","x = 10"],correct:2,hint:"Distribute the 2 first, then combine constants and isolate x.",why:"2x − 8 + 3 = 11, so 2x − 5 = 11. Add 5: 2x = 16. Divide by 2: x = 8."}]}
+};
+let currentUnit="",qIndex=0,currentQ=null,selected=-1,answered=false,score=0,completed=new Set(),awarded=new Set(),exitSelected=-1,exitDone=false;
+function go(name){
+  if(name==="exit"){
+    exitSelected=-1;
+    exitDone=false;
+    document.getElementById("exitFeedback").classList.add("hidden");
+    document.getElementById("exitFeedback").classList.remove("incorrect");
+    document.getElementById("finishActions").classList.add("hidden");
+    document.getElementById("exitChoices").innerHTML=["3","5","8","11"].map((x,i)=>`<button class="choice" type="button" onclick="selectExit(${i})" aria-pressed="false">${String.fromCharCode(65+i)}. ${x}</button>`).join("");
+  }
+  document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));
+  document.getElementById("screen-"+name).classList.remove("hidden");
+  if(name==="map")updateMap();
+  window.scrollTo(0,0)
+}
+function begin(){go("map")}
+function updateMap(){
+  const practiceQuestions=Object.values(units).flatMap(unit=>unit.questions);
+  const practiceCompleted=practiceQuestions.filter(q=>completed.has(q.title)).length;
+  document.getElementById("mapProgress").style.width=(completed.size/5*100)+"%";
+  document.getElementById("mapCount").textContent=completed.size+" of 5 challenges completed";
+  const reflectionButton=document.getElementById("reflectionBtn");
+  reflectionButton.disabled=practiceCompleted!==4;
+  document.getElementById("reflectionNote").textContent=practiceCompleted===4
+    ? "All four practice challenges are complete. Continue to reflect on your strategy."
+    : "Complete all four practice challenges correctly to unlock the reflection activity.";
+}
+function startUnit(unit){currentUnit=unit;document.getElementById("lessonEyebrow").textContent=units[unit].eyebrow+" • "+units[unit].title;document.getElementById("lessonTitle").textContent=units[unit].title+" — Worked Example";document.getElementById("lessonBody").innerHTML=units[unit].body;qIndex=0;go("lesson")}
+function startQuestion(){loadQuestion();go("question")}
+function loadQuestion(){currentQ=units[currentUnit].questions[qIndex];selected=-1;answered=false;document.getElementById("qArea").textContent=units[currentUnit].title+" • Guided application";document.getElementById("qTitle").textContent=currentQ.title;document.getElementById("qPrompt").textContent=currentQ.prompt;document.getElementById("qCount").textContent="Challenge "+(completed.size+1)+" of 5 • "+(qIndex+1)+" of 2 in this area";document.getElementById("qProgress").style.width=(completed.size/5*100)+"%";document.getElementById("hintBox").classList.add("hidden");document.getElementById("feedback").classList.add("hidden");document.getElementById("afterActions").classList.add("hidden");document.getElementById("checkBtn").disabled=false;document.getElementById("choices").innerHTML=currentQ.choices.map((c,i)=>`<button class="choice" type="button" onclick="selectChoice(${i})" aria-pressed="false">${String.fromCharCode(65+i)}. ${c}</button>`).join("")}
+function selectChoice(i){if(answered)return;selected=i;document.querySelectorAll(".choice").forEach((b,j)=>{b.classList.toggle("selected",j===i);b.setAttribute("aria-pressed",j===i?"true":"false")})}
+function checkAnswer(){
+  if(selected<0){alert("Choose an answer first.");return}
+  answered=true;
+  const good=selected===currentQ.correct;
+  const fb=document.getElementById("feedback");
+  fb.classList.remove("hidden","incorrect");
+  if(good){
+    if(!awarded.has(currentQ.title)){score+=10;awarded.add(currentQ.title)}
+    completed.add(currentQ.title);
+    fb.innerHTML="<strong>Correct!</strong><br>"+currentQ.why;
+  }else{
+    fb.classList.add("incorrect");
+    fb.innerHTML="<strong>Not quite. Review the hint and explanation.</strong><br>"+currentQ.why;
+  }
+  document.getElementById("checkBtn").disabled=true;
+  document.getElementById("afterActions").classList.remove("hidden");
+}
+function showHint(){const h=document.getElementById("hintBox");h.textContent="Hint: "+currentQ.hint;h.classList.remove("hidden")}
+function retryQuestion(){answered=false;selected=-1;document.getElementById("feedback").classList.add("hidden");document.getElementById("afterActions").classList.add("hidden");document.getElementById("checkBtn").disabled=false;document.querySelectorAll(".choice").forEach(b=>{b.classList.remove("selected");b.setAttribute("aria-pressed","false")})}
+function nextQuestion(){if(qIndex===0){qIndex=1;loadQuestion()}else{go("map")}}
+function goExit(){go("exit")}
+function selectExit(i){if(exitDone)return;exitSelected=i;document.querySelectorAll("#exitChoices .choice").forEach((b,j)=>{b.classList.toggle("selected",j===i);b.setAttribute("aria-pressed",j===i?"true":"false")})}
+function checkExit(){
+  if(exitSelected<0){alert("Choose an answer first.");return}
+  exitDone=true;
+  const f=document.getElementById("exitFeedback");
+  f.classList.remove("hidden","incorrect");
+  if(exitSelected===1){
+    if(!awarded.has("Exit check")){score+=10;awarded.add("Exit check")}
+    completed.add("Exit check");
+    f.innerHTML="<strong>Correct!</strong> Substitute −2 for x: f(−2) = 2(−2)² − 3 = 2(4) − 3 = 5.";
+  }else{
+    f.classList.add("incorrect");
+    f.innerHTML="<strong>Review the order of operations.</strong> Square −2 first to get 4, multiply by 2 to get 8, then subtract 3. The result is 5.";
+  }
+  document.getElementById("finishActions").classList.remove("hidden");
+}
+function finish(){document.getElementById("scoreValue").textContent=score;document.getElementById("completeValue").textContent=completed.size+"/5";document.getElementById("resultText").textContent="You completed the MathQuest sample. You earned "+score+" points. Use the worked solutions to revisit any items you missed and continue practicing mathematical reasoning.";go("results")}
+function restart(){score=0;completed.clear();awarded.clear();currentUnit="";qIndex=0;document.getElementById("reflection").value="";updateMap();go("home")}
+</script></body></html>

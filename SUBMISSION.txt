@@ -1,0 +1,12 @@
+IDT691 — Week 2 Portfolio Build
+Caden Samuel Blizzard
+
+Live portfolio URL: [INSERT VERIFIED URL]
+Live interactive sample URL: [INSERT VERIFIED MATHQUEST URL]
+
+Case studies
+1. MathQuest: Game-Based Praxis Mathematics Preparation
+2. Foundations of Visual Art: Standards-Aligned Curriculum and Assessment Design
+3. TelloTech: Call Center Efficiency and Performance Improvement (fictional training scenario)
+
+AI disclosure: ChatGPT assisted with portfolio organization, drafting, web development and accessibility planning. Original project materials were supplied by Caden Blizzard. Review and verify all content and URLs before submission.
